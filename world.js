@@ -31,16 +31,25 @@ export function mountWorld(host) {
   ground.receiveShadow = true;
   scene.add(ground);
 
-  // Fields and the road are printed onto the page, not raised blocks.
   const page = document.createElement('canvas');
   page.width = 2048; page.height = 768;
   const g = page.getContext('2d');
   g.fillStyle = C.ground; g.fillRect(0, 0, page.width, page.height);
-  for (let i = 0; i < 18; i++) {
-    const px = i * 126 - 20;
-    rect(g, px, i % 2 ? 40 : 520, 108, 190, i % 3 === 0 ? '#c0c98d' : '#aebc82');
-    g.strokeStyle = '#d5d8a4'; g.lineWidth = 3;
-    for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(px + 8, (i % 2 ? 55 : 535) + k * 27); g.lineTo(px + 100, (i % 2 ? 55 : 535) + k * 27); g.stroke(); }
+  let seed = 2817;
+  const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const fieldColors = ['#c9b95d', '#a9b96e', '#d5c26d', '#8dac83', '#bdad69', '#82a99b', '#d5c989'];
+  for (let row = 0; row < 5; row++) {
+    let px = -30;
+    while (px < page.width) {
+      const w = 95 + random() * 100, y = row * 150 - 10;
+      rect(g, px, y, w - 7, 139, '#a39864');
+      rect(g, px + 4, y + 4, w - 15, 130, fieldColors[Math.floor(random() * fieldColors.length)]);
+      g.strokeStyle = 'rgba(240,225,166,.45)'; g.lineWidth = 2;
+      for (let k = 10; k < 130; k += 9) {
+        g.beginPath(); g.moveTo(px + 9, y + k); g.lineTo(px + w - 17, y + k); g.stroke();
+      }
+      px += w;
+    }
   }
   g.strokeStyle = '#c2a77c'; g.lineWidth = 92; g.lineCap = 'round';
   g.beginPath(); g.moveTo(0, 416); g.bezierCurveTo(480, 380, 700, 455, 1030, 411); g.bezierCurveTo(1400, 367, 1720, 453, 2048, 400); g.stroke();
@@ -78,8 +87,8 @@ export function mountWorld(host) {
     const h = hinge(node, { at: new THREE.Vector3(x, .06, z), yaw, open, size: .35 });
     h.reset(open); scene.add(h.group); allHinges.push(h); return h;
   }
-  function treeAt(x,z,isPalm,scale,yaw) {
-    const node = (isPalm ? palm : tree).clone(true); node.scale.setScalar(scale); popup(node,x,z,1,yaw);
+  function treeAt(x,z,isPalm,scale,yaw,open = 1) {
+    const node = (isPalm ? palm : tree).clone(true); node.scale.setScalar(scale); return popup(node,x,z,open,yaw);
   }
   const detail = (outline, paint, seed) => makeCard(outline, { paper, paint, seed, pxPerUnit: 35, thickness: .04, edgeWidth: .035, back: 'mirror' });
   const shrub = detail([[-.85,0],[.85,0],[.8,.32],[.55,.45],[.4,.68],[.12,.57],[-.14,.72],[-.4,.56],[-.7,.48]], print('#638653', p => {
@@ -92,9 +101,34 @@ export function mountWorld(host) {
   const crate = detail([[-.55,0],[.55,0],[.55,.62],[-.55,.62]], print('#bd8e5f', p => {
     rect(p,-.5,.1,1,.08,'#805c40'); rect(p,-.5,.43,1,.08,'#805c40'); rect(p,-.08,.08,.16,.48,'#e2c394');
   }), 212);
-  function placeCopy(node, x, z, scale = 1, yaw = 0) {
-    const copy = node.clone(); copy.scale.setScalar(scale); popup(copy, x, z, 1, yaw);
+  function placeCopy(node, x, z, scale = 1, yaw = 0, open = 1) {
+    const copy = node.clone(); copy.scale.setScalar(scale); return popup(copy, x, z, open, yaw);
   }
+  const personDetail = detail([[-.22,0],[.22,0],[.2,.65],[.13,.92],[-.13,.92],[-.2,.65]], print('#ba7055', p => {
+    rect(p,-.13,.67,.26,.22,'#e2ad7d'); rect(p,-.2,.82,.4,.11,C.dark);
+  }), 213);
+  const umbrella = detail([[-.04,0],[.04,0],[.04,1],[1,1],[.8,1.32],[.4,1.5],[0,1.57],[-.4,1.5],[-.8,1.32],[-1,1],[-.04,1]], print('#d17b58', p => {
+    rect(p,-.04,0,.08,1.12,'#76563e'); rect(p,-.32,1,.3,.46,'#f1dbab'); rect(p,.32,1,.3,.4,'#f1dbab');
+  }), 214);
+  const cart = detail([[-.9,0],[.9,0],[.9,1.1],[.7,1.1],[.7,1.55],[-.7,1.55],[-.7,1.1],[-.9,1.1]], print('#a8754f', p => {
+    rect(p,-.77,.35,1.54,.65,'#edc78f'); rect(p,-.6,.54,1.2,.32,'#88b0a0'); rect(p,-.8,1.08,1.6,.18,'#c75e43');
+    for (const x of [-.57,.57]) { p.fillStyle=C.ink; p.beginPath(); p.arc(x,.16,.16,0,Math.PI*2); p.fill(); }
+  }), 215);
+  const parkedBike = detail([[-.9,0],[.9,0],[.75,.42],[.35,.42],[.15,.75],[-.15,.75],[-.3,.4],[-.75,.4]], print('#78958a', p => {
+    rect(p,-.38,.34,.55,.12,'#e5cf9d');
+    for (const x of [-.55,.55]) { p.fillStyle=C.ink; p.beginPath(); p.arc(x,.17,.17,0,Math.PI*2); p.fill(); }
+  }), 216);
+  const mosque = detail([[-1.4,0],[1.4,0],[1.4,1.55],[1,1.55],[.85,1.88],[.6,2.12],[.3,2.28],[0,2.35],[-.3,2.28],[-.6,2.12],[-.85,1.88],[-1,1.55],[-1.4,1.55]], print('#f0d9a6', p => {
+    rect(p,-1.3,.15,2.6,.18,'#ba8c61'); rect(p,-.25,.16,.5,.93,'#8e674e');
+    for (const x of [-.95,.55]) rect(p,x,.55,.4,.65,'#80a99a');
+    rect(p,-1,1.45,2,.13,'#c28f5f');
+  }), 217);
+  const minaret = detail([[-.32,0],[.32,0],[.32,2.3],[.45,2.3],[.3,2.6],[.15,2.75],[0,3],[-.15,2.75],[-.3,2.6],[-.45,2.3],[-.32,2.3]], print('#e9d3a0', p => {
+    for(let y=.4;y<2.2;y+=.55) rect(p,-.12,y,.24,.3,'#82a499');
+  }), 218);
+  const banana = detail([[-.12,0],[.12,0],[.14,1.1],[.9,1.6],[1.2,2.12],[.5,1.9],[.13,1.55],[.15,2.4],[-.1,2.65],[-.2,1.55],[-.7,2.1],[-1.15,2.2],[-.9,1.7],[-.15,1.1]], print('#759850', p => {
+    rect(p,-.09,0,.18,1.3,'#a98958');
+  }), 219);
   // Each stop has a different die-cut landmark in front of its folded shop.
   const landmarks = [
     { shape: [[-1,0],[1,0],[1,1.1],[.75,1.1],[.75,1.65],[-.75,1.65],[-.75,1.1],[-1,1.1]], base: '#cc7855', draw: p => { rect(p,-.9,.2,1.8,.55,'#ead7a7'); for(let x=-.8;x<.8;x+=.36) rect(p,x,.29,.22,.26,'#a9bb7c'); rect(p,-.68,1.22,1.36,.25,C.cream); } },
@@ -105,24 +139,41 @@ export function mountWorld(host) {
     { shape: [[-.85,0],[.85,0],[.85,1.8],[.5,1.8],[.5,2.15],[-.5,2.15],[-.5,1.8],[-.85,1.8]], base: '#789597', draw: p => { rect(p,-.65,.2,1.3,1.35,C.cream); for(let x=-.48;x<.5;x+=.35) rect(p,x,.3,.22,.65+(x+.5)*.4,'#729e8d'); rect(p,-.35,1.7,.7,.2,'#d3ad6b'); } }
   ];
   // A deep strip of gardens, palms and market details frames every stop.
+  const vegetationHinges = [];
   X.forEach((x, i) => {
-    treeAt(x - 3.2, -4.5, i % 2 === 0, .8 + (i % 3) * .12, .4);
-    treeAt(x + 3.1, -5.8, i % 2 !== 0, .85, -.35);
-    treeAt(x - 3.1, 5.8, i % 2 !== 0, .7, .45);
-    treeAt(x + 3.3, 6.6, i % 2 === 0, .7, -.4);
-    treeAt(x - 1.8, -7.4, i % 3 === 0, .6, -.2);
-    treeAt(x + 1.8, 7.5, i % 3 === 1, .55, .3);
+    const open = i === 0 ? 1 : 0;
+    vegetationHinges.push([
+      treeAt(x - 3.2, -4.5, i % 2 === 0, 1 + (i % 3) * .12, .4, open),
+      treeAt(x + 3.1, -5.8, i % 2 !== 0, 1.05, -.35, open),
+      placeCopy(banana, x + 2.7, -3.8, .9, .2, open)
+    ]);
+    treeAt(x - 3.1, 5.8, i % 2 !== 0, .8, .45);
+    treeAt(x + 3.3, 6.6, i % 2 === 0, .85, -.4);
+    treeAt(x - 1.8, -7.4, i % 3 === 0, .75, -.2);
+    treeAt(x + 1.8, 7.5, i % 3 === 1, .7, .3);
+    treeAt(x - 4, -8.5, i % 2 === 0, .9, .2);
+    treeAt(x + 4, -8.8, i % 2 !== 0, .8, -.3);
+    placeCopy(banana, x + 3.7, -4.4, .75, -.2);
+    placeCopy(banana, x + 4.3, -4.8, .62, .3);
     placeCopy(shrub, x - 2.4, -.8, .85, -.12);
     placeCopy(shrub, x + 2.7, 3.2, .72, .15);
     placeCopy(shrub, x - .8, 4.8, .6, -.2);
     placeCopy(fence, x - 2.1, 4.3, .8, -.12);
     placeCopy(crate, x + 2.45, -.4, .8, .15);
     placeCopy(crate, x + 3.05, -.55, .62, -.18);
+    placeCopy(cart, x - 3.1, 1.1, .8, -.1);
+    placeCopy(umbrella, x - 3.1, 1.1, .9, -.1);
+    placeCopy(personDetail, x - 2.3, 1.45, .85, .12);
+    placeCopy(parkedBike, x + 2.8, 1.8, .8, -.12);
+    if (i === 3) { placeCopy(mosque, x + 3.1, -7.8, 1.05); placeCopy(minaret, x + 4.5, -7.9, 1.05); }
+    const cottage = boxFold({ w: 2.3, d: 1.8, wallH: 1.25, roofH: .7, paper, seed: 310 + i, thickness: .04, edgeWidth: .03, paints: { front: walls, gable: walls, roof }, print: { pxPerUnit: 24 } });
+    popup(cottage, x - 4, -7, 1, .15);
     const house = boxFold({ w: 3.5, d: 2.5, wallH: 1.9, roofH: .9, paper, seed: 31 + i * 11, thickness: .045, edgeWidth: .035, paints: { front: walls, gable: walls, roof }, print: { pxPerUnit: 32 } });
     house.scale.set(i === 5 ? 1.12 : i === 1 ? .9 : 1, i === 5 ? 1.18 : i === 3 ? .9 : 1, 1);
     const landmark = landmarks[i];
     const feature = detail(landmark.shape, print(landmark.base, landmark.draw), 230 + i);
-    feature.position.set(-2.4, .05, .35);
+    feature.scale.setScalar(1.3);
+    feature.position.set(-2.5, .05, .35);
     house.add(feature);
     const h = popup(house, x, -2.6, i === 0 ? 1 : 0, 0);
     stationHinges.push(h);
@@ -144,14 +195,16 @@ export function mountWorld(host) {
 
   // Rider and scooter are layered cut cards, moving along the lane with the camera.
   const rider = new THREE.Group();
-  const scooter = makeCard([[-.85,.2],[-.7,.6],[-.05,.65],[.28,.42],[.68,.42],[.78,.19],[.48,.13],[-.5,.13]], {
-    paper, pxPerUnit: 64, thickness: .04, seed: 222, paint: print('#739b8a', (p) => { rect(p,-.66,.29,.9,.18,'#b9d0b3'); rect(p,.12,.38,.35,.08,C.cream); }) });
-  const person = makeCard([[-.32,.52],[-.27,1.14],[-.16,1.45],[.14,1.45],[.25,1.12],[.4,.75],[.12,.62]], {
+  const scooter = makeCard([[-1.1,.18],[-.94,.55],[-.45,.66],[.15,.64],[.35,.37],[.8,.4],[1,.21],[.74,.12],[-.76,.12]], {
+    paper, pxPerUnit: 64, thickness: .04, seed: 222, paint: print('#739b8a', (p) => { rect(p,-.8,.3,.95,.2,'#b9d0b3'); rect(p,.28,.42,.3,.08,C.cream); rect(p,.62,.4,.08,.37,C.ink); rect(p,.55,.73,.25,.06,C.ink); }) });
+  const person = makeCard([[-.32,.52],[-.27,1.14],[-.16,1.45],[.14,1.45],[.25,1.12],[.48,.83],[.35,.72],[.12,.9],[.12,.62]], {
     paper, pxPerUnit: 64, thickness: .04, seed: 223, paint: print('#cf7955', (p) => { rect(p,-.14,1.13,.28,.25,'#ddaa7e'); rect(p,-.2,1.35,.4,.16,C.dark); rect(p,-.3,.65,.18,.4,C.cream); }) });
-  person.position.z = .06; rider.add(scooter, person);
-  const wheelGeo = new THREE.CircleGeometry(.17, 16);
+  const deliveryBox = makeCard([[-1.05,.48],[-.42,.48],[-.42,1.28],[-1.05,1.28]], {
+    paper, pxPerUnit: 64, thickness: .05, seed: 224, paint: print('#d5aa57', p => { rect(p,-1,.56,.53,.56,'#f1dfb7'); rect(p,-1.05,1.13,.63,.1,'#805e40'); }) });
+  deliveryBox.position.z = .04; person.position.z = .06; rider.add(scooter, deliveryBox, person);
+  const wheelGeo = new THREE.CircleGeometry(.22, 16);
   const wheelMat = paperMaterial({ color: C.ink });
-  for (const x of [-.53,.52]) { const wheel = new THREE.Mesh(wheelGeo,wheelMat); wheel.position.set(x,.17,.08); rider.add(wheel); }
+  for (const x of [-.67,.69]) { const wheel = new THREE.Mesh(wheelGeo,wheelMat); wheel.position.set(x,.22,.08); rider.add(wheel); }
   rider.position.set(X[0],.06,1.1); scene.add(rider);
 
   let current = 0, destination = X[0], cameraX = X[0], last = 0, frame = 0, visible = false, disposed = false;
@@ -159,25 +212,29 @@ export function mountWorld(host) {
   function resize() {
     const width = host.clientWidth, height = host.clientHeight;
     if (!width || !height) return;
-    renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false); camera.aspect = width / height;
+    camera.fov = camera.aspect < 1 ? 42 : 32;
+    camera.updateProjectionMatrix();
   }
   function render(time) {
     frame = 0;
-    if (disposed || !visible || document.hidden || reduced.matches) { last = 0; return; }
-    const dt = last ? Math.min((time-last)/1000,.05) : 0; last = time;
+    if (disposed || !visible || document.hidden) { last = 0; return; }
+    const dt = reduced.matches ? 0 : last ? Math.min((time-last)/1000,.05) : 0; last = time;
     const delta = destination - rider.position.x;
     rider.position.x += delta * (1 - Math.exp(-2.6 * dt));
     if (Math.abs(delta) > .03) rider.scale.x = delta < 0 ? -1 : 1;
+    rider.position.y = .06 + (Math.abs(delta) > .03 ? Math.sin(time * .012) * .035 : 0);
     cameraX += (rider.position.x - cameraX) * (1 - Math.exp(-2.1 * dt));
-    camera.position.set(cameraX + 1, 12, 19);
-    camera.lookAt(cameraX, .6, -.7);
+    const mobile = camera.aspect < 1;
+    camera.position.set(cameraX + .7, mobile ? 11 : 8.8, mobile ? 16 : 13.5);
+    camera.lookAt(cameraX, .4, -1);
     lights.key.position.set(cameraX - 15, 24, 15); lights.key.target.position.set(cameraX, 0, 0); lights.key.target.updateMatrixWorld();
     for (const h of allHinges) h.update(dt);
     renderer.render(scene, camera);
     if (!renderer.domElement.isConnected) host.appendChild(renderer.domElement);
-    frame = requestAnimationFrame(render);
+    if (!reduced.matches) frame = requestAnimationFrame(render);
   }
-  function wake() { if (!frame && !disposed && visible && !document.hidden && !reduced.matches) frame = requestAnimationFrame(render); }
+  function wake() { if (!frame && !disposed && visible && !document.hidden) frame = requestAnimationFrame(render); }
   const intersection = new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; if (!visible && frame) { cancelAnimationFrame(frame); frame = 0; last = 0; } else wake(); });
   intersection.observe(host);
   const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(host);
@@ -190,8 +247,15 @@ export function mountWorld(host) {
       const next = Math.max(0, Math.min(5, Math.round(Number(index) || 0)));
       if (next !== current) {
         stationHinges[current * 2].set(0); stationHinges[current * 2 + 1].set(0, .08);
+        vegetationHinges[current].forEach((h, i) => h.set(0, i * .06));
         current = next; destination = X[current];
         stationHinges[current * 2].set(1, .25); stationHinges[current * 2 + 1].set(1, .42);
+        vegetationHinges[current].forEach((h, i) => h.set(1, .18 + i * .13));
+        if (reduced.matches) {
+          stationHinges.forEach((h, i) => h.reset(Math.floor(i / 2) === current ? 1 : 0));
+          vegetationHinges.forEach((group, i) => group.forEach(h => h.reset(i === current ? 1 : 0)));
+          rider.position.x = cameraX = destination;
+        }
       }
       wake();
     },

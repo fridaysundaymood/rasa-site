@@ -9,6 +9,7 @@ const progress = document.querySelector('#walk-progress');
 const host = document.querySelector('#walk-world');
 const landscape = document.querySelector('.walk-landscape');
 const stations = section ? [...section.querySelectorAll('[data-station]')] : [];
+const labels = section ? [...section.querySelectorAll('[data-walk-label]')] : [];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (section && heading && openButton && nextButton && prevButton && closeButton && progress && host && landscape && stations.length) {
@@ -28,6 +29,7 @@ if (section && heading && openButton && nextButton && prevButton && closeButton 
       current = next;
       stations[current].setAttribute('data-current', '');
     }
+    labels.forEach((label, i) => label.toggleAttribute('data-current', i === current));
     progress.textContent = `${current + 1} / ${stations.length}`;
     prevButton.disabled = current === 0;
     nextButton.disabled = current === stations.length - 1;

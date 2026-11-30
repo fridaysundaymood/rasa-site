@@ -1,14 +1,23 @@
-:root { --walk-ink: #302d24; --walk-cream: #f7edda; --walk-ground: #e8d5ad; --walk-even: #f2e4c9; --walk-screen: #fffaf0; --walk-shadow: #4937212b; }
+:root { --walk-ink: #302d24; --walk-cream: #f7edda; --walk-ground: #e8d5ad; --walk-even: #f2e4c9; --walk-screen: #fffaf0; --walk-shadow: #4937212b; --walk-edge: #a48d69; --walk-label-shadow: #49372140; --walk-vignette: #69432640; --walk-mask: #000; }
 .walkthrough { background: var(--walk-ground); color: var(--walk-ink); padding: clamp(4rem, 8vw, 7rem) 0; }
 .walk-inner { width: min(100% - 3rem, 1240px); margin-inline: auto; }
 .walk-header { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .7fr); gap: 3rem; align-items: end; }
 .walk-header h2 { max-width: 14ch; overflow-wrap: break-word; }
 .walk-header p { max-width: 32ch; font-size: 1.13rem; }
 .walk-landscape { position: relative; margin-top: 3rem; aspect-ratio: 16 / 7; min-height: 260px; background: var(--walk-ground); overflow: hidden; }
+.walk-landscape::before, .walk-landscape::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.walk-landscape::before { backdrop-filter: blur(3px); mask-image: linear-gradient(to bottom, var(--walk-mask), transparent 23%, transparent 70%, var(--walk-mask)); }
+.walk-landscape::after { background: radial-gradient(ellipse at center, transparent 52%, var(--walk-vignette) 100%); }
 .walk-fallback, .walk-world, .walk-world canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .walk-fallback { object-fit: cover; }
 .walk-world canvas { display: block; }
 .walk-world:not(:empty) + .walk-fallback { display: none; }
+.walk-labels { position: absolute; z-index: 2; top: clamp(.75rem, 2vw, 1.5rem); left: clamp(.75rem, 2vw, 1.5rem); width: min(21rem, calc(100% - 1.5rem)); pointer-events: none; }
+.walk-label { display: none; padding: .8rem 1rem; color: var(--walk-ink); background: var(--walk-screen); border: 1px solid var(--walk-edge); box-shadow: 0 4px 10px var(--walk-label-shadow); clip-path: polygon(0 1%, 16% 0, 32% 1%, 50% 0, 68% 1%, 84% 0, 100% 1%, 99% 20%, 100% 40%, 99% 60%, 100% 80%, 99% 100%, 80% 99%, 60% 100%, 40% 99%, 20% 100%, 0 99%, 1% 80%, 0 60%, 1% 40%, 0 20%); }
+.walk-label[data-current] { display: block; }
+.walk-label span { display: block; font-size: .7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.walk-label strong { display: block; margin-top: .2rem; font-family: inherit; font-size: clamp(1.1rem, 1.8vw, 1.5rem); line-height: 1.1; }
+.walk-label p { margin: .35rem 0 0; font-size: .8rem; line-height: 1.3; }
 .walk-stations { display: grid; gap: 2rem; margin-top: 1.5rem; }
 .walk-station { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(1.5rem, 4vw, 3.5rem); background: var(--walk-cream); }
 .walk-station:nth-child(even) { background: var(--walk-even); }
