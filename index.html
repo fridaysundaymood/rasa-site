@@ -7,8 +7,10 @@
   <meta name="description" content="Rasa POS brings orders, payments, inventory and reports together for food businesses.">
   <title>Rasa POS | Made for the everyday rush</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="walkthrough.css">
   <script type="module" src="scene.js"></script>
   <script type="module" src="app.js"></script>
+  <script type="module" src="walkthrough.js"></script>
 </head>
 <body>
   <header class="site-header wrap">
@@ -34,6 +36,56 @@
       </div>
     </section>
 
+<section id="walkthrough" class="walkthrough" aria-labelledby="walk-heading">
+  <div class="walk-inner">
+    <div class="walk-header">
+      <h2 id="walk-heading" tabindex="-1" data-en="A day at the stall, with Rasa." data-id="Sehari di warung, bersama Rasa.">A day at the stall, with Rasa.</h2>
+      <p data-en="Follow an order from the counter to the bigger picture." data-id="Ikuti perjalanan pesanan dari kasir hingga gambaran usaha yang lebih luas.">Follow an order from the counter to the bigger picture.</p>
+    </div>
+
+    <div class="walk-landscape" aria-hidden="true">
+      <span class="walk-hill walk-hill-back"></span><span class="walk-hill walk-hill-front"></span>
+      <span class="walk-house walk-house-one"></span><span class="walk-house walk-house-two"></span>
+      <span class="walk-tree walk-tree-one"></span><span class="walk-tree walk-tree-two"></span>
+      <span class="walk-road"></span>
+      <span class="walk-rider"><span class="walk-rider-head"></span><span class="walk-rider-body"></span><span class="walk-bike-frame"></span><span class="walk-wheel walk-wheel-one"></span><span class="walk-wheel walk-wheel-two"></span></span>
+    </div>
+
+    <div class="walk-stations">
+      <article class="walk-station" data-station data-current>
+        <div class="walk-copy"><span class="walk-number">01 / 06</span><h3 data-en="Take the order" data-id="Terima pesanan">Take the order</h3><p data-en="Dine-in, takeaway, GoFood or GrabFood: keep every order together, with modifiers just the way your guest asked." data-id="Makan di tempat, bawa pulang, GoFood, atau GrabFood: semua pesanan tercatat bersama, lengkap dengan pilihan sesuai permintaan pelanggan.">Dine-in, takeaway, GoFood or GrabFood: keep every order together, with modifiers just the way your guest asked.</p></div>
+        <figure class="walk-screen"><img src="assets/pos-main-annotated-en.png" data-src-en="assets/pos-main-annotated-en.png" data-src-id="assets/pos-main-annotated-id.png" alt="Rasa order screen with menu and cart" data-alt-en="Rasa order screen with menu and cart" data-alt-id="Layar pesanan Rasa dengan menu dan keranjang" width="1920" height="1200" loading="lazy"></figure>
+      </article>
+      <article class="walk-station" data-station>
+        <div class="walk-copy"><span class="walk-number">02 / 06</span><h3 data-en="Send it to the kitchen" data-id="Kirim ke dapur">Send it to the kitchen</h3><p data-en="Bluetooth printers send tickets where they belong: kitchen, bar and cashier." data-id="Printer Bluetooth mengirim tiket ke tempat yang tepat: dapur, bar, dan kasir.">Bluetooth printers send tickets where they belong: kitchen, bar and cashier.</p></div>
+        <figure class="walk-screen"><img src="assets/walk-ops-printers-en.webp" data-src-en="assets/walk-ops-printers-en.webp" data-src-id="assets/walk-ops-printers-id.webp" alt="Printer settings in Rasa" data-alt-en="Printer settings in Rasa" data-alt-id="Pengaturan printer di Rasa" width="1920" height="1200" loading="lazy"></figure>
+      </article>
+      <article class="walk-station" data-station>
+        <div class="walk-copy"><span class="walk-number">03 / 06</span><h3 data-en="Settle the bill" data-id="Selesaikan pembayaran">Settle the bill</h3><p data-en="Record cash, card or QR payments, even when the internet is down." data-id="Catat pembayaran tunai, kartu, atau QR, bahkan saat internet terputus.">Record cash, card or QR payments, even when the internet is down.</p></div>
+        <figure class="walk-screen"><img src="assets/walk-payment-cash-en.webp" data-src-en="assets/walk-payment-cash-en.webp" data-src-id="assets/walk-payment-cash-id.webp" alt="Cash payment screen in Rasa" data-alt-en="Cash payment screen in Rasa" data-alt-id="Layar pembayaran tunai di Rasa" width="1920" height="1200" loading="lazy"></figure>
+      </article>
+      <article class="walk-station" data-station>
+        <div class="walk-copy"><span class="walk-number">04 / 06</span><h3 data-en="Welcome them back" data-id="Sambut pelanggan kembali">Welcome them back</h3><p data-en="Recognise regulars with member points and vouchers at checkout." data-id="Apresiasi pelanggan setia dengan poin dan voucher anggota saat pembayaran.">Recognise regulars with member points and vouchers at checkout.</p></div>
+        <figure class="walk-screen"><img src="assets/walk-payment-points-en.webp" data-src-en="assets/walk-payment-points-en.webp" data-src-id="assets/walk-payment-points-id.webp" alt="Applying member points at checkout" data-alt-en="Applying member points at checkout" data-alt-id="Menggunakan poin anggota saat pembayaran" width="1920" height="1200" loading="lazy"></figure>
+      </article>
+      <article class="walk-station" data-station>
+        <div class="walk-copy"><span class="walk-number">05 / 06</span><h3 data-en="Keep an eye on stock" data-id="Pantau stok">Keep an eye on stock</h3><p data-en="See your inventory and get a heads-up when stock runs low." data-id="Lihat inventaris dan dapatkan peringatan saat stok menipis.">See your inventory and get a heads-up when stock runs low.</p></div>
+        <figure class="walk-screen"><img src="assets/ops-inventory-en.png" data-src-en="assets/ops-inventory-en.png" data-src-id="assets/ops-inventory-id.png" alt="Inventory screen in Rasa" data-alt-en="Inventory screen in Rasa" data-alt-id="Layar inventaris di Rasa" width="1920" height="1200" loading="lazy"></figure>
+      </article>
+      <article class="walk-station" data-station>
+        <div class="walk-copy"><span class="walk-number">06 / 06</span><h3 data-en="See the bigger picture" data-id="Lihat gambaran lebih luas">See the bigger picture</h3><p data-en="At HQ, compare outlets and use AI to help spot unusual voids and cash drawer variance." data-id="Di kantor pusat, bandingkan cabang dan gunakan AI untuk membantu menemukan pembatalan tidak biasa dan selisih laci kas.">At HQ, compare outlets and use AI to help spot unusual voids and cash drawer variance.</p></div>
+        <figure class="walk-screen"><img src="assets/ops-reports-en.png" data-src-en="assets/ops-reports-en.png" data-src-id="assets/ops-reports-id.png" alt="Reports screen in Rasa" data-alt-en="Reports screen in Rasa" data-alt-id="Layar laporan di Rasa" width="1920" height="1200" loading="lazy"></figure>
+      </article>
+    </div>
+
+    <div class="walk-controls">
+      <button id="walk-prev" type="button" data-en="Previous" data-id="Sebelumnya">Previous</button>
+      <p id="walk-progress" role="status" aria-live="polite" aria-atomic="true">1 / 6</p>
+      <button id="walk-next" type="button" data-en="Next" data-id="Selanjutnya">Next</button>
+      <button id="walk-close" type="button" data-en="Close walkthrough" data-id="Tutup tur">Close walkthrough</button>
+    </div>
+  </div>
+</section>
     <section id="inside" class="intro wrap">
       <div>
         <h2 data-en="A little more room to serve." data-id="Lebih leluasa untuk melayani.">A little more room to serve.</h2>

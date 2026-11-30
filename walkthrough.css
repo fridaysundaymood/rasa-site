@@ -1,0 +1,58 @@
+/* Hallmark · shape: paper-cut journey · genre: playful · theme: custom · job: sign up · signature: travelling rider · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: material; layered fibre and soft shadows carry the paper world. */
+:root { --walk-ink: #302d24; --walk-cream: #f7edda; --walk-ground: #e8d5ad; --walk-sky: #f5e8cd; --walk-shadow-light: #6a56331a; --walk-hill-back: #c7c6a5; --walk-hill-front: #aab18e; --walk-house: #d38c65; --walk-shadow: #55463225; --walk-roof: #805646; --walk-door: #775843; --walk-trunk: #826b4f; --walk-leaves: #687f5b; --walk-road: #d7bd91; --walk-road-shadow: #5546321a; --walk-bike: #a65739; --walk-skin: #be8260; --walk-alt: #f2e4c9; --walk-frame: #fffaf0; --walk-frame-shadow: #4937212b; --walk-hover: #604e38; --walk-fibre: #604e3812; }
+.walkthrough { background: var(--walk-ground); color: var(--walk-ink); padding: clamp(4rem, 8vw, 7rem) 0; overflow: clip; }
+.walk-inner { width: min(100% - 3rem, 1240px); margin-inline: auto; }
+.walk-header { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .7fr); gap: 3rem; align-items: end; }
+.walk-header h2 { max-width: 14ch; min-width: 0; overflow-wrap: break-word; }
+.walk-header p { max-width: 32ch; font-size: 1.13rem; }
+.walk-landscape { position: relative; height: clamp(150px, 18vw, 240px); margin-top: 3rem; overflow: hidden; isolation: isolate; background: var(--walk-sky); }
+.walk-landscape span { position: absolute; display: block; }
+.walk-hill { bottom: 26px; width: 75%; height: 75%; border-radius: 48% 52% 0 0; box-shadow: 0 -3px 10px var(--walk-shadow-light); transition: transform 750ms cubic-bezier(.22, 1, .36, 1); }
+.walk-hill-back { right: -16%; background-color: var(--walk-hill-back); transform: translateX(calc(var(--walk-step, 0) * -1%)) rotate(-6deg); }
+.walk-hill-front { left: -13%; bottom: 5px; height: 56%; background-color: var(--walk-hill-front); transform: translateX(calc(var(--walk-step, 0) * -2%)) rotate(4deg); }
+.walk-house { bottom: 45px; width: 56px; height: 58px; background: var(--walk-house); box-shadow: 2px 4px 8px var(--walk-shadow); }
+.walk-house::before { content: ''; position: absolute; bottom: 100%; left: -8px; border-left: 36px solid transparent; border-right: 36px solid transparent; border-bottom: 28px solid var(--walk-roof); }
+.walk-house::after { content: ''; position: absolute; bottom: 0; left: 20px; width: 16px; height: 28px; background: var(--walk-door); }
+.walk-house-one { left: 19%; } .walk-house-two { right: 17%; transform: scale(.8); transform-origin: bottom; }
+.walk-tree { bottom: 35px; width: 14px; height: 65px; background: var(--walk-trunk); }
+.walk-tree::before { content: ''; position: absolute; left: -23px; bottom: 38px; width: 60px; height: 55px; border-radius: 48% 52% 45% 55%; background: var(--walk-leaves); box-shadow: 2px 4px 7px var(--walk-shadow); }
+.walk-tree-one { left: 7%; } .walk-tree-two { right: 7%; transform: scale(.75); transform-origin: bottom; }
+.walk-road { left: -5%; right: -5%; bottom: -14px; height: 52px; background: var(--walk-road); border-radius: 50% 50% 0 0; box-shadow: 0 -4px 9px var(--walk-road-shadow); }
+.walk-rider { z-index: 2; left: 4%; bottom: 20px; width: 80px; height: 70px; transform: translateX(calc(var(--walk-step, 0) * min(14vw, 170px))); transition: transform 750ms cubic-bezier(.22, 1, .36, 1); }
+.walk-wheel { bottom: 0; width: 25px; height: 25px; border: 3px solid var(--walk-ink); border-radius: 50%; }
+.walk-wheel-one { left: 3px; } .walk-wheel-two { right: 2px; }
+.walk-bike-frame { left: 19px; bottom: 10px; width: 38px; height: 21px; border: 3px solid var(--walk-bike); transform: skew(-20deg); }
+.walk-rider-head { left: 32px; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: var(--walk-skin); }
+.walk-rider-body { left: 26px; top: 18px; width: 25px; height: 29px; border-radius: 10px 10px 3px 3px; background: var(--walk-cream); transform: rotate(-18deg); }
+.walk-stations { display: grid; gap: 2rem; }
+.walk-station { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(1.5rem, 4vw, 3.5rem); background: var(--walk-cream); }
+.walk-station:nth-child(even) { background: var(--walk-alt); }
+.walk-copy h3 { margin-top: 1rem; min-width: 0; overflow-wrap: break-word; font-size: clamp(2rem, 3.4vw, 3.5rem); }
+.walk-copy p { margin-top: 1rem; font-size: 1.08rem; }
+.walk-number { font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.walk-screen { margin: 0; min-width: 0; padding: .55rem; background: var(--walk-frame); box-shadow: 0 10px 24px var(--walk-frame-shadow); transform: rotate(-1deg); }
+.walk-station:nth-child(even) .walk-screen { transform: rotate(1deg); }
+.walk-screen img { display: block; width: 100%; height: auto; }
+.walk-controls { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .walk-active .walk-station:not([data-current]) { display: none; }
+  .walk-active .walk-controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 1.5rem; }
+}
+.walk-controls button { min-height: 48px; padding: .65rem 1.2rem; border: 1px solid var(--walk-ink); border-radius: 5px; background: transparent; color: var(--walk-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.walk-controls button:hover:not(:disabled) { background: var(--walk-ink); color: var(--walk-cream); }
+.walk-controls button:focus-visible { outline: 3px solid var(--walk-ink); outline-offset: 3px; }
+.walk-controls button:disabled { opacity: .45; cursor: not-allowed; }
+#walk-next { background: var(--walk-ink); color: var(--walk-cream); }
+#walk-next:hover:not(:disabled) { background: var(--walk-hover); }
+#walk-progress { min-width: 4.5rem; margin: 0; text-align: center; font-variant-numeric: tabular-nums; }
+#walk-close { margin-left: auto; border-color: transparent; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 700px) {
+  .walk-inner { width: min(100% - 2rem, 1240px); }
+  .walk-header, .walk-station { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .walk-landscape { margin-top: 2rem; }
+  .walk-station { padding: 1.5rem; }
+  .walk-copy h3 { margin-top: .6rem; }
+  #walk-close { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .walk-rider, .walk-hill { transition: none; } }

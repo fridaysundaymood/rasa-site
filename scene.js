@@ -7,7 +7,7 @@ if (sceneHost && openButton) {
     sceneHost.classList.add('opened');
     document.documentElement.classList.add('opened');
   };
-  openButton.addEventListener('click', () => openScene(), { once: true });
+  openButton.addEventListener('click', () => { if (!sceneHost.classList.contains('opened')) openScene(); });
 
   if (!reducedMotion.matches) {
     import('./three.module.js').then((THREE) => {
@@ -18,7 +18,7 @@ if (sceneHost && openButton) {
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.domElement.setAttribute('aria-hidden', 'true');
       const fallback = sceneHost.querySelector('img');
-      Object.assign(renderer.domElement.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none' });
+      Object.assign(renderer.domElement.style, { position: 'absolute', top: '0', left: '0', width: '100%', height: 'calc(100% - 76px)', pointerEvents: 'none' });
       sceneHost.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
@@ -31,16 +31,15 @@ if (sceneHost && openButton) {
       scene.add(sun);
 
       const paper = document.createElement('canvas');
-      paper.width = paper.height = 128;
+      paper.width = paper.height = 256;
       const ctx = paper.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, 128, 128);
-      // A deterministic fleck gives each cut surface a paper-like finish.
-      for (let i = 0; i < 1100; i++) {
-        const x = (i * 73 + 17) % 128;
-        const y = (i * 47 + Math.floor(i / 128) * 19) % 128;
-        ctx.fillStyle = i % 3 ? 'rgba(102,78,43,.045)' : 'rgba(255,255,255,.3)';
-        ctx.fillRect(x, y, 1, 1);
+      ctx.fillStyle = '#fffdf7';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 3500; i++) {
+        const x = (i * 73 + Math.floor(i / 23) * 17) % 256;
+        const y = (i * 47 + Math.floor(i / 29) * 31) % 256;
+        ctx.fillStyle = i % 3 ? 'rgba(111,82,45,.08)' : 'rgba(255,255,255,.28)';
+        ctx.fillRect(x, y, 1 + i % 3, 1);
       }
       const texture = new THREE.CanvasTexture(paper);
       texture.colorSpace = THREE.SRGBColorSpace;
@@ -114,7 +113,7 @@ if (sceneHost && openButton) {
       let frame = 0;
       function render() { if (visible && !document.hidden) renderer.render(scene, camera); }
       function resize() {
-        const width = sceneHost.clientWidth, height = sceneHost.clientHeight;
+        const width = sceneHost.clientWidth, height = sceneHost.clientHeight - 76;
         if (!width || !height) return;
         renderer.setSize(width, height, false);
         const aspect = width / height;
