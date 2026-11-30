@@ -49,6 +49,10 @@
   .walk-inner { width: min(100% - 2rem, 1240px); }
   .walk-header, .walk-station { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .walk-landscape { margin-top: 2rem; min-height: 230px; aspect-ratio: 4 / 3; }
+  .walk-labels { width: 48%; }
+  .walk-label { padding: .5rem .65rem; }
+  .walk-label strong { font-size: 1rem; }
+  .walk-label p { font-size: .7rem; }
   .walk-station { padding: 1.5rem; }
   .walk-copy h3 { margin-top: .6rem; }
   #walk-close { margin-left: 0; }
