@@ -1,13 +1,10 @@
 import * as THREE from './vendor/three.module.js';
-import { paperTextures, paperMaterial, paperLights, makeCard, imageCard, hinge } from './vendor/papercraft/lib/paperkit-3d.js';
+import { paperTextures, paperMaterial, paperLights, imageCard, hinge } from './vendor/papercraft/lib/paperkit-3d.js';
 
 const C = { ground: '#d9d6a4', lane: '#dfc59b', ink: '#553c2e', cream: '#f5e5bd', red: '#b85e45', blue: '#639391' };
-const STATIONS = ['ORDER', 'KITCHEN', 'PAY', 'MEMBERS', 'STOCK', 'HQ'];
+const STATIONS = { en: ['ORDER', 'KITCHEN', 'PAY', 'MEMBERS', 'STOCK', 'HQ'], id: ['PESANAN', 'DAPUR', 'BAYAR', 'ANGGOTA', 'STOK', 'PUSAT'] };
 const X = [-20, -12, -4, 4, 12, 20];
 
-function print(base, draw) {
-  return (p) => { p.fill(base); if (draw) p.draw(draw); };
-}
 function rect(g, x, y, w, h, color) { g.fillStyle = color; g.fillRect(x, y, w, h); }
 
 export async function mountWorld(host) {
@@ -102,6 +99,7 @@ export async function mountWorld(host) {
   const allHinges = [];
   const stationHinges = [];
   const vegetationHinges = [];
+  const signs = [];
   function popup(node, x, z, open = 1) {
     const h = hinge(node, { at: new THREE.Vector3(x, .06, z), open, size: .35 });
     h.reset(open); scene.add(h.group); allHinges.push(h); return h;
@@ -127,12 +125,21 @@ export async function mountWorld(host) {
     place('plant', x + 2.7, 4, .8);
 
     const station = cloneCard(cards[names[i + 1]]);
-    const signPaint = print(i % 2 ? C.blue : C.red, (p) => {
-      rect(p, -1.05, .12, 2.1, .55, C.cream);
-      p.fillStyle = C.ink; p.font = 'bold 0.25px sans-serif';
-      p.textAlign = 'center'; p.fillText(STATIONS[i], 0, .31);
-    });
-    const sign = makeCard([[-1.15,0],[1.15,0],[1.15,.8],[-1.15,.8]], { paper, paint: signPaint, pxPerUnit: 64, thickness: .04, edgeWidth: .025, seed: 100+i });
+    const sign = new THREE.Group();
+    for (const lang of ['en', 'id']) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 320; canvas.height = 112;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = i % 2 ? C.blue : C.red; ctx.fillRect(0, 0, 320, 112);
+      ctx.fillStyle = C.cream; ctx.fillRect(8, 8, 304, 96);
+      ctx.fillStyle = C.ink; ctx.font = 'bold 42px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(STATIONS[lang][i], 160, 56, 280);
+      const face = imageCard(canvas, { height: .8, paper, thickness: .04, back: 'mirror', tooth: .15 });
+      face.visible = document.documentElement.lang === lang;
+      sign.add(face);
+    }
+    signs.push(sign);
     vegetationHinges[i].push(popup(sign, x - 2.1, -.8, open));
     stationHinges.push(popup(station, x, -2.6, open));
   });
@@ -178,6 +185,12 @@ export async function mountWorld(host) {
   intersection.observe(host);
   const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(host);
   const onVisibility = () => { if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; last = 0; } else wake(); };
+  const languageObserver = new MutationObserver(() => {
+    const id = document.documentElement.lang === 'id';
+    signs.forEach(sign => { sign.children[0].visible = !id; sign.children[1].visible = id; });
+    wake();
+  });
+  languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   document.addEventListener('visibilitychange', onVisibility);
   reduced.addEventListener('change', onVisibility);
   resize(); wake();
@@ -200,7 +213,7 @@ export async function mountWorld(host) {
     dispose() {
       if (disposed) return;
       disposed = true; if (frame) cancelAnimationFrame(frame);
-      intersection.disconnect(); resizeObserver.disconnect();
+      intersection.disconnect(); resizeObserver.disconnect(); languageObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility); reduced.removeEventListener('change', onVisibility);
       const geometries = new Set(), materials = new Set(), textures = new Set([pageTex, paper.map, paper.normalMap]);
       scene.traverse((o) => { if (o.geometry) geometries.add(o.geometry); if (o.customDepthMaterial) materials.add(o.customDepthMaterial); for (const m of (Array.isArray(o.material) ? o.material : o.material ? [o.material] : [])) { materials.add(m); if (m.map) textures.add(m.map); if (m.normalMap) textures.add(m.normalMap); if (m.emissiveMap) textures.add(m.emissiveMap); } });

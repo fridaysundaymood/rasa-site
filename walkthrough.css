@@ -52,7 +52,7 @@
   .walk-labels { width: 48%; }
   .walk-label { padding: .5rem .65rem; }
   .walk-label strong { font-size: 1rem; }
-  .walk-label p { font-size: .7rem; }
+  .walk-label p { display: none; }
   .walk-station { padding: 1.5rem; }
   .walk-copy h3 { margin-top: .6rem; }
   #walk-close { margin-left: 0; }
