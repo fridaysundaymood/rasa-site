@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FBF6EA">
+  <meta name="description" content="Rasa POS brings orders, payments, inventory and reports together for food businesses.">
+  <title>Rasa POS | Made for the everyday rush</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="scene.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="#top" aria-label="Rasa POS home">rasa<span>pos</span><span class="brand-period">.</span></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" href="#inside" data-en="Inside Rasa" data-id="Mengenal Rasa">Inside Rasa</a>
+      <button id="language-toggle" class="language" type="button" aria-label="Switch language">ID</button>
+      <a class="header-action" href="#demo" data-en="See the demo" data-id="Lihat demo">See the demo</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title" data-en="Made for the everyday rush." data-id="Untuk setiap sibuknya harimu.">Made for the everyday rush.</h1>
+        <p data-en="An offline-first point of sale for restaurants on Android tablets." data-id="Kasir offline untuk restoran di tablet Android.">An offline-first point of sale for restaurants on Android tablets.</p>
+        <button id="open-stall" class="primary" type="button" data-en="Open the stall" data-id="Buka warung">Open the stall</button>
+        <a class="text-link" href="#inside" data-en="Take a look inside" data-id="Lihat lebih dekat">Take a look inside</a>
+      </div>
+      <div id="scene" class="scene" aria-label="Illustration of a food stall">
+        <img class="scene-fallback" src="stall-fallback.svg" width="900" height="650" alt="" fetchpriority="high">
+        <a class="scene-card" href="#demo" data-en="Request a demo" data-id="Minta demo">Request a demo</a>
+      </div>
+    </section>
+
+    <section id="inside" class="intro wrap">
+      <div>
+        <h2 data-en="A little more room to serve." data-id="Lebih leluasa untuk melayani.">A little more room to serve.</h2>
+      </div>
+      <p data-en="Rasa POS is an offline-first point of sale for Android tablets. Orders, printing and reports keep working without internet, with an encrypted database on the device." data-id="Rasa POS adalah kasir untuk tablet Android yang mengutamakan penggunaan offline. Pemesanan, pencetakan, dan laporan tetap berjalan tanpa internet, dengan database terenkripsi di perangkat.">Rasa POS is an offline-first point of sale for Android tablets. Orders, printing and reports keep working without internet, with an encrypted database on the device.</p>
+    </section>
+
+    <section class="showcase wrap" aria-labelledby="orders-title">
+      <div class="showcase-copy">
+        <h2 id="orders-title" data-en="The counter, at your fingertips." data-id="Kasir dalam genggamanmu.">The counter, at your fingertips.</h2>
+        <p data-en="Take dine-in and delivery orders, record cash, card or QR payments, and send Bluetooth tickets to the kitchen, bar or cashier." data-id="Terima pesanan makan di tempat dan pesan antar, catat pembayaran tunai, kartu atau QR, dan kirim tiket Bluetooth ke dapur, bar atau kasir.">Take dine-in and delivery orders, record cash, card or QR payments, and send Bluetooth tickets to the kitchen, bar or cashier.</p>
+      </div>
+      <figure class="screen screen-main">
+        <img src="assets/pos-main-annotated-en.png" data-src-en="assets/pos-main-annotated-en.png" data-src-id="assets/pos-main-annotated-id.png" width="1920" height="1200" loading="lazy" alt="Rasa POS ordering screen" data-alt-en="Rasa POS ordering screen" data-alt-id="Layar pemesanan Rasa POS">
+        <figcaption data-en="The Rasa POS ordering screen" data-id="Layar pemesanan Rasa POS">The Rasa POS ordering screen</figcaption>
+      </figure>
+    </section>
+
+    <section class="details" aria-labelledby="details-title">
+      <div class="wrap">
+        <div class="details-heading">
+          <h2 id="details-title" data-en="The work behind the counter matters too." data-id="Pekerjaan di balik kasir juga penting.">The work behind the counter matters too.</h2>
+          <p data-en="A closer look at the tools for running your day." data-id="Kenali alat untuk menjalankan usahamu sehari-hari.">A closer look at the tools for running your day.</p>
+        </div>
+        <div class="details-grid">
+          <article>
+            <figure class="screen"><img src="assets/ops-inventory-en.png" data-src-en="assets/ops-inventory-en.png" data-src-id="assets/ops-inventory-id.png" width="1920" height="1200" loading="lazy" alt="Inventory screen in Rasa POS" data-alt-en="Inventory screen in Rasa POS" data-alt-id="Layar inventaris di Rasa POS"></figure>
+            <h3 data-en="Keep an eye on stock" data-id="Pantau stok">Keep an eye on stock</h3>
+            <p data-en="See inventory and manage the items your menu depends on." data-id="Lihat inventaris dan kelola bahan yang dibutuhkan menu kamu.">See inventory and manage the items your menu depends on.</p>
+          </article>
+          <article>
+            <figure class="screen"><img src="assets/ops-reports-en.png" data-src-en="assets/ops-reports-en.png" data-src-id="assets/ops-reports-id.png" width="1920" height="1200" loading="lazy" alt="Reports screen in Rasa POS" data-alt-en="Reports screen in Rasa POS" data-alt-id="Layar laporan di Rasa POS"></figure>
+            <h3 data-en="See how the day went" data-id="Lihat hasil hari ini">See how the day went</h3>
+            <p data-en="Bring your sales and operational reports into view." data-id="Lihat laporan penjualan dan operasional di satu tempat.">Bring your sales and operational reports into view.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro wrap">
+      <h2 data-en="From one counter to many." data-id="Dari satu kasir ke banyak cabang.">From one counter to many.</h2>
+      <p data-en="The optional server adds QR waitlists, table status and AI reporting. An HQ assistant can compare outlets and flag unusual activity through MCP." data-id="Server opsional menambahkan daftar tunggu QR, status meja, dan laporan AI. Asisten kantor pusat dapat membandingkan cabang dan menandai aktivitas tidak biasa melalui MCP.">The optional server adds QR waitlists, table status and AI reporting. An HQ assistant can compare outlets and flag unusual activity through MCP.</p>
+    </section>
+
+    <section id="demo" class="demo-section wrap" aria-labelledby="demo-title">
+      <div>
+        <h2 id="demo-title" data-en="Pull up a chair." data-id="Mari duduk bersama.">Pull up a chair.</h2>
+        <p data-en="The contact details for demo requests are coming soon." data-id="Kontak untuk permintaan demo akan segera tersedia.">The contact details for demo requests are coming soon.</p>
+      </div>
+      <div class="demo-card">
+        <h3 data-en="Demo contact coming soon" data-id="Kontak demo segera hadir">Demo contact coming soon</h3>
+        <p data-en="This form is not connected. Nothing is collected or sent." data-id="Formulir ini belum terhubung. Tidak ada data yang dikumpulkan atau dikirim.">This form is not connected. Nothing is collected or sent.</p>
+        <form>
+          <label for="demo-name" data-en="Your name" data-id="Nama kamu">Your name</label>
+          <input id="demo-name" type="text" disabled>
+          <label for="demo-business" data-en="Business name" data-id="Nama usaha">Business name</label>
+          <input id="demo-business" type="text" disabled>
+          <button class="primary" type="button" disabled data-en="Demo coming soon" data-id="Demo segera hadir">Demo coming soon</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#top">rasa<span>pos</span><span class="brand-period">.</span></a><p>© 2026 Michael Dukakis Sartika</p><a href="#top" data-en="Back to top" data-id="Kembali ke atas">Back to top</a></div></footer>
+</body>
+</html>

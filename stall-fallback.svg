@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-labelledby="title">
+<title id="title">A paper-cut illustration of a small warung</title>
+<defs><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="8"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer></filter></defs>
+<ellipse cx="455" cy="571" rx="356" ry="48" fill="#d9d0b8" opacity=".5"/>
+<path d="M107 527 405 600 790 506 493 442Z" fill="#e8dec5" stroke="#1f4d4a" stroke-width="5"/>
+<path d="M202 181 452 225 452 510 202 458Z" fill="#f5e9d1" stroke="#1f4d4a" stroke-width="6"/>
+<path d="M452 225 704 168 704 455 452 510Z" fill="#e4d5b5" stroke="#1f4d4a" stroke-width="6"/>
+<path d="M176 167 435 86 730 147 454 228Z" fill="#1f4d4a" stroke="#1f4d4a" stroke-width="6"/>
+<path d="M202 169 438 100 702 152 453 220Z" fill="#d7744e"/>
+<path d="M233 196 452 234 452 429 233 390Z" fill="#1f4d4a"/>
+<path d="M245 210 440 244 440 407 245 374Z" fill="#ffd36b"/>
+<path d="M245 224 440 258 M245 241 440 275 M245 258 440 292 M245 275 440 309 M245 292 440 326 M245 309 440 343 M245 326 440 360 M245 343 440 377 M245 360 440 394" fill="none" stroke="#bf8f3c" stroke-width="4"/>
+<path d="M478 249 674 205 674 384 478 430Z" fill="#1f4d4a"/>
+<path d="M493 260 657 224 657 370 493 408Z" fill="#fbf6ea"/>
+<path d="M470 430 686 381 709 402 489 455Z" fill="#d7744e" stroke="#1f4d4a" stroke-width="5"/>
+<path d="M556 352 610 340 615 380 560 393Z" fill="#1f4d4a"/><path d="M562 356 605 347 608 373 564 383Z" fill="#ffd36b"/>
+<path d="M553 218v43" stroke="#1f4d4a" stroke-width="5"/><path d="M530 271q23-30 46 0Z" fill="#d7744e" stroke="#1f4d4a" stroke-width="4"/><circle cx="553" cy="273" r="7" fill="#ffd36b"/>
+<path d="M153 482 250 459 311 475 212 500Z" fill="#d7744e" stroke="#1f4d4a" stroke-width="5"/><path d="M174 490v48m113-57v36" stroke="#1f4d4a" stroke-width="6"/>
+<path d="M609 486 689 467 745 481 663 502Z" fill="#d7744e" stroke="#1f4d4a" stroke-width="5"/><path d="M629 490v39m95-43v27" stroke="#1f4d4a" stroke-width="6"/>
+<path d="M110 527 405 600 790 506 493 442Z" filter="url(#paper)" opacity=".7"/>
+</svg>
