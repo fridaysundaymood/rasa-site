@@ -17,3 +17,15 @@ toggle?.addEventListener('click', () => {
   });
   toggle.setAttribute('aria-label', language === 'en' ? 'Switch to Bahasa Indonesia' : 'Switch to English');
 });
+
+// No backend: compose the demo request as an email to support.
+document.querySelector('#demo-form')?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const name = form.elements.name.value.trim();
+  const business = form.elements.business.value.trim();
+  const body = language === 'en'
+    ? `Hi, I'd like a Rasa POS demo.\n\nName: ${name}\nBusiness: ${business}\n`
+    : `Halo, saya ingin demo Rasa POS.\n\nNama: ${name}\nUsaha: ${business}\n`;
+  window.location.href = `mailto:support@dlaha.app?subject=${encodeURIComponent('Rasa POS demo request')}&body=${encodeURIComponent(body)}`;
+});

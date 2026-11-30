@@ -7,19 +7,10 @@ const prevButton = document.querySelector('#walk-prev');
 const closeButton = document.querySelector('#walk-close');
 const progress = document.querySelector('#walk-progress');
 const stations = section ? [...section.querySelectorAll('[data-station]')] : [];
+const props = section ? [...section.querySelectorAll('[data-walk-prop]')] : [];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (section && heading && openButton && nextButton && prevButton && closeButton && progress && stations.length) {
-  const fibres = document.createElement('canvas');
-  fibres.width = fibres.height = 128;
-  const fibreContext = fibres.getContext('2d');
-  for (let i = 0; i < 1400; i++) {
-    fibreContext.fillStyle = i % 3 ? 'rgba(83,67,43,.075)' : 'rgba(255,255,255,.12)';
-    fibreContext.fillRect((i * 73 + Math.floor(i / 17) * 19) % 128, (i * 47 + Math.floor(i / 23) * 13) % 128, 1 + i % 3, 1);
-  }
-  section.querySelectorAll('.walk-hill, .walk-house, .walk-road').forEach((layer) => {
-    layer.style.backgroundImage = `url(${fibres.toDataURL()})`;
-  });
   let current = 0;
   let waiting = false;
   const observer = new MutationObserver(() => {
@@ -31,6 +22,9 @@ if (section && heading && openButton && nextButton && prevButton && closeButton 
     section.style.setProperty('--walk-step', current);
     stations.forEach((station, stationIndex) => {
       station.toggleAttribute('data-current', stationIndex === current);
+    });
+    props.forEach((prop, propIndex) => {
+      prop.toggleAttribute('data-current', propIndex === current);
     });
     progress.textContent = `${current + 1} / ${stations.length}`;
     prevButton.setAttribute('aria-disabled', String(current === 0));
@@ -52,6 +46,8 @@ if (section && heading && openButton && nextButton && prevButton && closeButton 
     observer.disconnect();
     root.classList.remove('walk-active');
     stations.forEach((station) => station.removeAttribute('data-current'));
+    props.forEach((prop, index) => prop.toggleAttribute('data-current', index === 0));
+    section.style.removeProperty('--walk-step');
     openButton.focus();
   }
 

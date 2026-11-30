@@ -6,25 +6,25 @@
 .walk-header { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .7fr); gap: 3rem; align-items: end; }
 .walk-header h2 { max-width: 14ch; min-width: 0; overflow-wrap: break-word; }
 .walk-header p { max-width: 32ch; font-size: 1.13rem; }
-.walk-landscape { position: relative; height: clamp(150px, 18vw, 240px); margin-top: 3rem; overflow: hidden; isolation: isolate; background: var(--walk-sky); }
-.walk-landscape span { position: absolute; display: block; }
-.walk-hill { bottom: 26px; width: 75%; height: 75%; border-radius: 48% 52% 0 0; box-shadow: 0 -3px 10px var(--walk-shadow-light); transition: transform 750ms cubic-bezier(.22, 1, .36, 1); }
-.walk-hill-back { right: -16%; background-color: var(--walk-hill-back); transform: translateX(calc(var(--walk-step, 0) * -1%)) rotate(-6deg); }
-.walk-hill-front { left: -13%; bottom: 5px; height: 56%; background-color: var(--walk-hill-front); transform: translateX(calc(var(--walk-step, 0) * -2%)) rotate(4deg); }
-.walk-house { bottom: 45px; width: 56px; height: 58px; background: var(--walk-house); box-shadow: 2px 4px 8px var(--walk-shadow); }
-.walk-house::before { content: ''; position: absolute; bottom: 100%; left: -8px; border-left: 36px solid transparent; border-right: 36px solid transparent; border-bottom: 28px solid var(--walk-roof); }
-.walk-house::after { content: ''; position: absolute; bottom: 0; left: 20px; width: 16px; height: 28px; background: var(--walk-door); }
-.walk-house-one { left: 19%; } .walk-house-two { right: 17%; transform: scale(.8); transform-origin: bottom; }
-.walk-tree { bottom: 35px; width: 14px; height: 65px; background: var(--walk-trunk); }
-.walk-tree::before { content: ''; position: absolute; left: -23px; bottom: 38px; width: 60px; height: 55px; border-radius: 48% 52% 45% 55%; background: var(--walk-leaves); box-shadow: 2px 4px 7px var(--walk-shadow); }
-.walk-tree-one { left: 7%; } .walk-tree-two { right: 7%; transform: scale(.75); transform-origin: bottom; }
-.walk-road { left: -5%; right: -5%; bottom: -14px; height: 52px; background: var(--walk-road); border-radius: 50% 50% 0 0; box-shadow: 0 -4px 9px var(--walk-road-shadow); }
-.walk-rider { z-index: 2; left: 4%; bottom: 20px; width: 80px; height: 70px; transform: translateX(calc(var(--walk-step, 0) * min(14vw, 170px))); transition: transform 750ms cubic-bezier(.22, 1, .36, 1); }
-.walk-wheel { bottom: 0; width: 25px; height: 25px; border: 3px solid var(--walk-ink); border-radius: 50%; }
-.walk-wheel-one { left: 3px; } .walk-wheel-two { right: 2px; }
-.walk-bike-frame { left: 19px; bottom: 10px; width: 38px; height: 21px; border: 3px solid var(--walk-bike); transform: skew(-20deg); }
-.walk-rider-head { left: 32px; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: var(--walk-skin); }
-.walk-rider-body { left: 26px; top: 18px; width: 25px; height: 29px; border-radius: 10px 10px 3px 3px; background: var(--walk-cream); transform: rotate(-18deg); }
+.walk-landscape { position: relative; height: clamp(230px, 32vw, 420px); margin-top: 3rem; overflow: hidden; isolation: isolate; background: var(--walk-sky); }
+.walk-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.walk-hills { transform: translateX(calc(var(--walk-step, 0) * -.35%)) scale(1.04); }
+.walk-street { transform: translateX(calc(var(--walk-step, 0) * -.7%)) scale(1.08); filter: drop-shadow(0 5px 5px var(--walk-shadow)); }
+.walk-props { position: absolute; z-index: 1; right: 8%; bottom: 7%; width: min(40%, 320px); aspect-ratio: 1; perspective: 700px; }
+.walk-prop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 1; transform: rotateX(0) scaleY(1); transform-origin: center bottom; filter: drop-shadow(0 7px 5px var(--walk-shadow)); }
+.walk-prop:not([data-current]) { display: none; }
+.js .walk-prop:not([data-current]) { display: block; opacity: 0; transform: rotateX(-80deg) scaleY(.65); }
+.walk-rider { position: absolute; z-index: 2; left: 4%; bottom: 3%; width: min(25%, 180px); height: auto; transform: translateX(calc(var(--walk-step, 0) * min(3vw, 34px))); filter: drop-shadow(0 5px 4px var(--walk-shadow)); }
+@media (prefers-reduced-motion: no-preference) {
+  .walk-hills, .walk-street, .walk-rider { transition: transform 750ms cubic-bezier(.22, 1, .36, 1); }
+  .walk-prop { transition: transform 600ms cubic-bezier(.22, 1, .36, 1), opacity 300ms ease; }
+}
+@media (max-width: 700px) {
+  .walk-landscape { height: clamp(210px, 65vw, 300px); }
+  .walk-layer { object-fit: cover; }
+  .walk-props { right: 3%; bottom: 10%; width: 49%; }
+  .walk-rider { left: 2%; bottom: 3%; width: 28%; }
+}
 .walk-stations { display: grid; gap: 2rem; }
 .walk-station { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(1.5rem, 4vw, 3.5rem); background: var(--walk-cream); }
 .walk-station:nth-child(even) { background: var(--walk-alt); }
@@ -55,4 +55,3 @@
   .walk-copy h3 { margin-top: .6rem; }
   #walk-close { margin-left: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .walk-rider, .walk-hill { transition: none; } }
