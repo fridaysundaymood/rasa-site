@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#FBF6EA">
   <meta name="description" content="Rasa POS brings orders, payments, inventory and reports together for food businesses.">
   <title>Rasa POS | Made for the everyday rush</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="walkthrough.css">
   <script type="module" src="hero.js"></script>
@@ -47,21 +48,17 @@
       <p data-en="Follow an order from the counter to the bigger picture." data-id="Ikuti perjalanan pesanan dari kasir hingga gambaran usaha yang lebih luas.">Follow an order from the counter to the bigger picture.</p>
     </div>
 
-    <div id="walk-landscape" class="walk-landscape" aria-hidden="true">
-      <img class="walk-layer walk-sky" src="assets/paper/layer-sky.webp" alt="" width="2752" height="1536" loading="lazy">
-      <img class="walk-layer walk-hills" src="assets/paper/layer-hills.webp" alt="" width="2752" height="1536" loading="lazy">
-      <img class="walk-layer walk-street" src="assets/paper/layer-street.webp" alt="" width="2752" height="1536" loading="lazy">
-      <div class="walk-props">
-        <img class="walk-prop" data-walk-prop data-current src="assets/paper/prop-order.webp" alt="" width="2048" height="2048" loading="lazy">
-        <img class="walk-prop" data-walk-prop src="assets/paper/prop-kitchen.webp" alt="" width="2048" height="2048" loading="lazy">
-        <img class="walk-prop" data-walk-prop src="assets/paper/prop-pay.webp" alt="" width="2048" height="2048" loading="lazy">
-        <img class="walk-prop" data-walk-prop src="assets/paper/prop-members.webp" alt="" width="2048" height="2048" loading="lazy">
-        <img class="walk-prop" data-walk-prop src="assets/paper/prop-stock.webp" alt="" width="2048" height="2048" loading="lazy">
-        <img class="walk-prop" data-walk-prop src="assets/paper/prop-hq.webp" alt="" width="2048" height="2048" loading="lazy">
-      </div>
-      <img class="walk-rider" src="assets/paper/prop-rider.webp" alt="" width="2048" height="2048" loading="lazy">
+    <div class="walk-landscape" aria-hidden="true">
+      <img class="walk-fallback" src="assets/walkthrough-fallback.webp" alt="" width="1600" height="900" loading="lazy">
+      <div id="walk-world" class="walk-world"></div>
     </div>
 
+    <div class="walk-controls">
+      <button id="walk-prev" type="button" data-en="Previous" data-id="Sebelumnya">Previous</button>
+      <p id="walk-progress" role="status" aria-live="polite" aria-atomic="true">1 / 6</p>
+      <button id="walk-next" type="button" data-en="Next" data-id="Selanjutnya">Next</button>
+      <button id="walk-close" type="button" data-en="Close walkthrough" data-id="Tutup tur">Close walkthrough</button>
+    </div>
     <div class="walk-stations" data-kind="product">
       <article class="walk-station" data-station data-current>
         <div class="walk-copy"><span class="walk-number">01 / 06</span><h3 data-en="Take the order" data-id="Terima pesanan">Take the order</h3><p data-en="Dine-in, takeaway, GoFood or GrabFood: keep every order together, with modifiers just the way your guest asked." data-id="Makan di tempat, bawa pulang, GoFood, atau GrabFood: semua pesanan tercatat bersama, lengkap dengan pilihan sesuai permintaan pelanggan.">Dine-in, takeaway, GoFood or GrabFood: keep every order together, with modifiers just the way your guest asked.</p></div>
@@ -89,12 +86,6 @@
       </article>
     </div>
 
-    <div class="walk-controls">
-      <button id="walk-prev" type="button" data-en="Previous" data-id="Sebelumnya">Previous</button>
-      <p id="walk-progress" role="status" aria-live="polite" aria-atomic="true">1 / 6</p>
-      <button id="walk-next" type="button" data-en="Next" data-id="Selanjutnya">Next</button>
-      <button id="walk-close" type="button" data-en="Close walkthrough" data-id="Tutup tur">Close walkthrough</button>
-    </div>
   </div>
 </section>
     <section id="inside" class="intro wrap">
