@@ -70,7 +70,7 @@ h2 { font-size: clamp(2.5rem, 4.6vw, 4.8rem); }
 .intro h2 { font-size: clamp(2.5rem, 5.1vw, 4.6rem); }
 .intro p, .showcase-copy p, .details-heading p, .demo-section > div > p { font-size: 1.13rem; }
 .showcase { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); gap: 4rem; align-items: center; padding-bottom: 8rem; }
-.showcase-copy h2 { max-width: 14ch; }
+.showcase-copy h2 { max-width: 14ch; font-size: clamp(2rem, 2.8vw, 3.2rem); }
 .showcase-copy p { margin-top: 1.5rem; }
 .screen img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 16px 36px var(--shadow); }
 .screen figcaption { margin-top: 1rem; font-size: .875rem; color: var(--muted); }
